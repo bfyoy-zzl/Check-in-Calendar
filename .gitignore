@@ -1,0 +1,23 @@
+# 日志文件
+logs
+*.log
+npm-debug.log*
+
+# 依赖包 (这个超级大，千万别上传，随时能用 npm install 装回来)
+node_modules/
+
+# 打包生成的文件夹 (这些是生成的，不需要存档)
+dist/
+release/
+
+# 系统生成的垃圾文件
+.DS_Store
+Thumbs.db
+
+# 环境变量 (如果有敏感信息)
+.env
+.env.local
+.env.*.local
+
+# VS Code 配置 (可选)
+.vscode/
