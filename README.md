@@ -1,16 +1,42 @@
-# React + Vite
+# 📅 打卡日历 (Overtime Calendar)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 关注工作与生活的平衡，记录每一份付出与休息。
 
-Currently, two official plugins are available:
+**打卡日历** 是一款基于 **Electron** 和 **React** 构建的现代化桌面应用程序。它旨在帮助职场人士轻松记录每日的工作状态（加班、请假、休息），并提供自动化的月度统计功能，数据完全本地化存储，安全无忧。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ 功能特性
 
-## React Compiler
+* **📊 可视化日历**：直观的月视图，清晰展示每日状态。
+* **🇨🇳 节假日支持**：内置 2024-2026 年中国公历与农历节日显示（支持春节、中秋、端午等）。
+* **📝 多类型记录**：
+    * **加班**：精确记录加班时长（支持 0.5h 步进）。
+    * **请假**：记录请假类型与时长。
+    * **休息**：标记调休或周末状态。
+* **📈 自动统计**：实时计算当月的总加班时长、请假时长及休息天数。
+* **🔒 用户系统**：
+    * 支持多用户切换。
+    * 账户注册、登录及密码保护。
+    * 密保问题找回密码功能。
+    * 支持“免密自动登录”和“访客模式”。
+* **💾 数据安全**：
+    * 数据存储于本地 (Local Storage)，隐私不上传云端。
+    * 支持 **JSON 格式导出备份**与**数据恢复**。
+* **🎨 现代 UI**：基于 Tailwind CSS 设计，清爽简洁，固定 1000x800 窗口，体验稳定。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ 技术栈
 
-## Expanding the ESLint configuration
+* **Core**: [Electron](https://www.electronjs.org/) (v29)
+* **Frontend**: [React](https://react.dev/) (v18)
+* **Build Tool**: [Vite](https://vitejs.dev/)
+* **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+* **Icons**: [Lucide React](https://lucide.dev/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 快速开始
+
+### 1. 环境准备
+请确保你的电脑上安装了 [Node.js](https://nodejs.org/) (建议 v16 或更高版本)。
+
+### 2. 获取代码
+```bash
+git clone [https://github.com/你的用户名/你的仓库名.git](https://github.com/你的用户名/你的仓库名.git)
+cd 你的仓库名
