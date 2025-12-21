@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打卡日历 - Work Life Balance 守护者</title>
+    <meta name="description" content="一款基于 Electron 的本地化打卡日历，记录加班、请假与休息，守护你的工作生活平衡。">
+    <!-- 引入 Tailwind CSS (CDN版本，即插即用) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 简单的淡入动画 */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* 滚动条美化 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-700">
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">打卡日历</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                    <a href="#features" class="hover:text-blue-600 transition-colors">功能特性</a>
+                    <a href="#preview" class="hover:text-blue-600 transition-colors">界面预览</a>
+                    <a href="#tech" class="hover:text-blue-600 transition-colors">技术栈</a>
+                </div>
+                <div>
+                    <!-- 请替换为您真实的 GitHub 地址 -->
+                    <a href="https://github.com/bfyoy-zzl/Check-in-Calendar" target="_blank" class="bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-700 transition-all flex items-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-6 fade-in-up">
+                <span class="bg-white px-1.5 py-0.5 rounded-full text-[10px] shadow-sm">NEW</span>
+                <span>v2.0.1 版本已发布</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight fade-in-up delay-100">
+                记录每一份付出，<br>
+                守护 <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Work Life Balance</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-500 mb-10 max-w-2xl mx-auto fade-in-up delay-200">
+                一款安全、本地化的桌面端工时记录工具。支持加班、请假、调休自动统计，内置中国节假日日历，让你的职场时间管理井井有条。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-up delay-300">
+                <!-- 请确保 releases 链接正确 -->
+                <a href="https://github.com/bfyoy-zzl/Check-in-Calendar/releases" target="_blank" class="px-8 py-3.5 bg-blue-600 text-white rounded-xl font-bold text-lg shadow-xl shadow-blue-200 hover:bg-blue-700 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-windows"></i> 下载 Windows 版
+                </a>
+                <a href="#features" class="px-8 py-3.5 bg-white text-gray-700 border border-gray-200 rounded-xl font-bold text-lg hover:bg-gray-50 hover:border-gray-300 transition-all flex items-center justify-center gap-2">
+                    了解更多 <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 软件截图展示区 (Browser Mockup) -->
+        <!-- 修正说明：移除了 md:aspect-[16/10]，统一使用 aspect-[5/4] 以匹配 1000x800 的截图 -->
+        <div id="preview" class="max-w-4xl mx-auto mt-16 fade-in-up delay-300">
+            <div class="relative rounded-2xl bg-gray-900 p-2 shadow-2xl ring-1 ring-gray-900/10">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 blur-3xl -z-10"></div>
+                <!-- 模拟窗口顶部栏 -->
+                <div class="flex items-center gap-1.5 px-3 py-2 bg-gray-900 rounded-t-lg">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div class="ml-4 text-xs text-gray-500 font-mono">打卡日历 v2.0.1</div>
+                </div>
+                
+                <!-- 截图容器：比例锁定为 5:4 (即 1000:800) -->
+                <div class="rounded-b-lg overflow-hidden bg-white aspect-[5/4] relative flex items-center justify-center group w-full">
+                    <!-- 如果你有截图，请取消下面这行的注释，并替换 src -->
+                    <img src="screenshot.png" alt="App Screenshot" class="w-full h-full object-contain bg-gray-100">
+                    
+                    <!-- (可选) 如果图片加载失败，显示下面的占位符 -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-gray-50 -z-10">
+                         <i class="fa-solid fa-image text-6xl text-gray-300 mb-4"></i>
+                         <p class="text-gray-500 font-medium">请将 screenshot.png 放入 docs 文件夹</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性网格 -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">为什么选择打卡日历？</h2>
+                <p class="mt-4 text-gray-500">抛弃繁琐的 Excel，用更优雅的方式记录时间</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 特性 1 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-blue-600 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">隐私优先</h3>
+                    <p class="text-gray-500 leading-relaxed">数据完全存储在本地 (Local Storage)，不上传任何云端服务器，给您绝对的安全感。</p>
+                </div>
+
+                <!-- 特性 2 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-orange-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-orange-500 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-calendar-days text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">中国节假日支持</h3>
+                    <p class="text-gray-500 leading-relaxed">内置 2024-2026 年公历与农历算法，自动标记春节、国庆等法定节假日。</p>
+                </div>
+
+                <!-- 特性 3 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-purple-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-purple-600 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">自动统计</h3>
+                    <p class="text-gray-500 leading-relaxed">实时计算当月加班时长、请假时数及休息天数，月底复盘一目了然。</p>
+                </div>
+
+                <!-- 特性 4 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-green-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-green-600 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-export text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">数据备份与恢复</h3>
+                    <p class="text-gray-500 leading-relaxed">支持一键导出 JSON 备份文件，换电脑也能轻松迁移数据，永不丢失。</p>
+                </div>
+
+                <!-- 特性 5 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-cyan-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-cyan-600 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">多用户与访客</h3>
+                    <p class="text-gray-500 leading-relaxed">支持多账号切换、密保找回密码。不仅如此，还提供便捷的“访客模式”供临时体验。</p>
+                </div>
+
+                <!-- 特性 6 -->
+                <div class="p-6 rounded-2xl bg-gray-50 hover:bg-pink-50 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-pink-500 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">现代极简设计</h3>
+                    <p class="text-gray-500 leading-relaxed">基于 Tailwind CSS 打造，清爽的 UI 界面，固定窗口比例，操作体验顺滑流畅。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术栈展示 -->
+    <section id="tech" class="py-16 bg-gray-900 text-white border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-8">构建于现代技术栈之上</h2>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-80">
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fa-brands fa-react text-4xl text-blue-400"></i>
+                    <span class="font-bold">React</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-atom text-4xl text-cyan-400"></i>
+                    <span class="font-bold">Electron</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-bolt text-4xl text-yellow-400"></i>
+                    <span class="font-bold">Vite</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-wind text-4xl text-teal-400"></i>
+                    <span class="font-bold">Tailwind</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-gray-50 py-12 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <span class="font-bold text-gray-900">打卡日历</span>
+                <span class="text-gray-400 text-sm ml-2">© 2024-2025</span>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="https://github.com/bfyoy-zzl/Check-in-Calendar" class="text-gray-500 hover:text-blue-600 transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-blue-600 transition-colors"><i class="fa-solid fa-envelope text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
