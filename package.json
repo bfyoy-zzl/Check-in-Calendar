@@ -1,7 +1,7 @@
 {
   "name": "overtime-calendar",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "main": "electron-main.js",
   "author": "伯符yoy",
   "description": "打卡日历 - Work Life Balance",
@@ -14,11 +14,17 @@
     "electron:build": "vite build && electron-builder"
   },
   "dependencies": {
+    "@capacitor/filesystem": "^8.1.0",
+    "@capacitor/share": "^8.0.0",
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",
     "@vitejs/plugin-react": "^4.2.1",
